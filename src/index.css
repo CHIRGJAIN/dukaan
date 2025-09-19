@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Nandi Impex Design System - Professional Tailoring Materials Business */
+
+@layer base {
+  :root {
+    /* Base colors - Clean white foundation */
+    --background: 0 0% 100%;
+    --foreground: 220 13% 18%;
+
+    /* Card components */
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 18%;
+
+    /* Popover components */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 18%;
+
+    /* Professional Blue - Primary brand color */
+    --primary: 214 84% 56%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 214 84% 46%;
+
+    /* Warm Orange - Accent color for trust and warmth */
+    --accent-orange: 25 95% 53%;
+    --accent-orange-foreground: 0 0% 100%;
+    --accent-orange-light: 25 100% 96%;
+
+    /* Neutral grays for professional appearance */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 13% 18%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 220 14% 96%;
+    --accent-foreground: 220 13% 18%;
+
+    /* Status colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Form elements */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 214 84% 56%;
+
+    /* Design system variables */
+    --radius: 0.75rem;
+
+    /* Gradient definitions for modern appeal */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-hover)));
+    --gradient-warm: linear-gradient(135deg, hsl(var(--accent-orange-light)), hsl(var(--background)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary) / 0.05), hsl(var(--accent-orange) / 0.03));
+
+    /* Shadow system for depth */
+    --shadow-soft: 0 2px 8px hsl(var(--foreground) / 0.04);
+    --shadow-medium: 0 4px 16px hsl(var(--foreground) / 0.08);
+    --shadow-large: 0 8px 32px hsl(var(--foreground) / 0.12);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 13% 4%;
+    --foreground: 220 14% 96%;
+    --card: 220 13% 6%;
+    --card-foreground: 220 14% 96%;
+    --popover: 220 13% 6%;
+    --popover-foreground: 220 14% 96%;
+    --primary: 214 84% 66%;
+    --primary-foreground: 220 13% 4%;
+    --secondary: 220 13% 12%;
+    --secondary-foreground: 220 14% 96%;
+    --muted: 220 13% 12%;
+    --muted-foreground: 220 9% 54%;
+    --accent: 220 13% 12%;
+    --accent-foreground: 220 14% 96%;
+    --border: 220 13% 18%;
+    --input: 220 13% 18%;
+    --ring: 214 84% 56%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Custom button variants for Nandi Impex */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary-hover 
+           px-6 py-3 rounded-[var(--radius)] font-medium 
+           transition-all duration-300 ease-out
+           shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-medium)];
+  }
+
+  .btn-accent {
+    @apply bg-[hsl(var(--accent-orange))] text-[hsl(var(--accent-orange-foreground))]
+           hover:bg-[hsl(var(--accent-orange)/0.9)] px-6 py-3 rounded-[var(--radius)] 
+           font-medium transition-all duration-300 ease-out
+           shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-medium)];
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground
+           px-6 py-3 rounded-[var(--radius)] font-medium 
+           transition-all duration-300 ease-out;
+  }
+
+  /* Hero section styling */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 ease-out
+           hover:shadow-[var(--shadow-large)] hover:-translate-y-1;
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Section padding consistency */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* Container consistency */
+  .container-custom {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
