@@ -49,7 +49,6 @@ const ProductDetail = () => {
       description: "High-quality elastic bands in various widths, colors, and strengths. Perfect for waistbands, sleeves, and garment finishing.",
       image: elasticsImage,
       features: ["Multiple widths available", "Durable and flexible", "Color variety", "Wholesale quantities"],
-<<<<<<< HEAD
       categories: [
         {
           name: "Frill Elastic",
@@ -102,15 +101,6 @@ const ProductDetail = () => {
             "/Wooven_4.jpg"
           ]
         }
-=======
-      images: [
-        elastic1,
-        elastic2,
-        elastic3,
-        elastic4,
-        elastic5,
-        elastic6
->>>>>>> 78eb34f95a7cc6879ef2bb7065d596e7f609c656
       ]
     },
     {
@@ -264,7 +254,6 @@ const ProductDetail = () => {
           </div>
         </div>
 
-<<<<<<< HEAD
         {/* Elastic Types Section */}
         {product.id === 1 ? (
           <div className="mb-16">
@@ -559,39 +548,6 @@ const ProductDetail = () => {
             </div>
           </div>
         )}
-=======
-        {/* Product Gallery */}
-        <div className="mb-16">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
-            Product Gallery
-          </h2>
-          
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-            {product.images.map((image, index) => (
-              <div 
-                key={index}
-                className="relative overflow-hidden rounded-xl shadow-[var(--shadow-soft)] card-hover group"
-              >
-                <img
-                  src={image}
-                  alt={`${product.title} - Image ${index + 1}`}
-                  className="w-full h-40 sm:h-44 md:h-48 object-cover transition-transform duration-[var(--transition-slow)] group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-[var(--transition-fast)]"></div>
-                <div className="absolute bottom-2 left-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-[var(--transition-fast)]">
-                  <p className="text-white text-xs font-medium bg-black/50 backdrop-blur-sm rounded px-2 py-1">
-                    {product.title.includes('Laces') ? `Lace Pattern ${index + 1}` : 
-                     product.title.includes('Elastics') ? `Elastic Type ${index + 1}` :
-                     product.title.includes('Threads') ? `Thread Color ${index + 1}` :
-                     product.title.includes('Accessories') ? `Accessory ${index + 1}` :
-                     `Product ${index + 1}`}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
->>>>>>> 78eb34f95a7cc6879ef2bb7065d596e7f609c656
 
         {/* Call to Action */}
         <div className="bg-gradient-to-r from-primary/5 to-accent-orange/5 rounded-2xl p-8 md:p-12 text-center">
