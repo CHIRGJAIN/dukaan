@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+<<<<<<< HEAD
 import emailjs from '@emailjs/browser';
+=======
+>>>>>>> 78eb34f95a7cc6879ef2bb7065d596e7f609c656
 
 const Contact = () => {
   const { toast } = useToast();
@@ -11,6 +14,7 @@ const Contact = () => {
     phone: '',
     message: ''
   });
+<<<<<<< HEAD
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // EmailJS configuration
@@ -95,6 +99,22 @@ const Contact = () => {
     } finally {
       setIsSubmitting(false);
     }
+=======
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Create mailto link with form data
+    const subject = `Inquiry from ${formData.name}`;
+    const body = `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\n\nMessage:\n${formData.message}`;
+    
+    window.location.href = `mailto:nandiimpex3274@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    
+    toast({
+      title: "Message Prepared",
+      description: "Your email client will open with the message ready to send.",
+    });
+>>>>>>> 78eb34f95a7cc6879ef2bb7065d596e7f609c656
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -120,7 +140,11 @@ const Contact = () => {
     {
       icon: Mail,
       title: "Email",
+<<<<<<< HEAD
       details: ["info.nandiimpex@gmail.com", "Business Inquiries"],
+=======
+      details: ["nandiimpex3274@gmail.com", "Business Inquiries"],
+>>>>>>> 78eb34f95a7cc6879ef2bb7065d596e7f609c656
       color: "text-primary"
     },
     {
@@ -261,11 +285,18 @@ const Contact = () => {
 
                 <button
                   type="submit"
+<<<<<<< HEAD
                   disabled={isSubmitting}
                   className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send size={20} />
                   {isSubmitting ? 'Sending...' : 'Send Message'}
+=======
+                  className="btn-primary w-full flex items-center justify-center gap-2"
+                >
+                  <Send size={20} />
+                  Send Message
+>>>>>>> 78eb34f95a7cc6879ef2bb7065d596e7f609c656
                 </button>
               </form>
 
